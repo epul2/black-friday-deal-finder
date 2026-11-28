@@ -8,19 +8,27 @@ A static deal-finder site of real Black Friday and Cyber Monday deals, built
 for the make.fun bounty
 [Build the best real Black Friday deal finder](https://make.fun/bounty/black-friday-deal-finder-01).
 
-**21 deals, 7 stores, every price checked 28 November 2026** at the store's
+**56 deals, 19 stores, every price checked 28 November 2026** at the store's
 own product page or in a deals source naming the store. Each deal shows its
 product, store, sale price, usual price, discount, a link to the store, when
-its price was checked, where it was read — and an honest verdict:
+its price was checked, where it was read — an honest verdict, and an **honest
+score (0–100)** computed from discount depth, verdict, cheapest-store
+comparison, and a −10 penalty when the usual price is flagged as padded:
 
 - **NEW LOW** — the lowest price we could find for it this year
 - **STRONG DEAL** — a deep cut below its recent typical price
 - **ROUTINE SALE** — a discount you see often
 
+A **Padded was** flag calls out a usual price that looks inflated — the
+product sold at or below the sale price before — instead of counting the fake
+discount. The front page shows the totals: deals checked, stores, lowest-ever
+count, average saving, total saving, and how many padded "was" prices were
+caught.
+
 The site is searchable and filterable by category, store and discount, sorts
-by verdict, biggest discount, lowest price or name, and compares the same
-product across stores where it is cheaper elsewhere. It runs from static
-files with no network request, on a desktop and on a phone.
+by honest score (default), verdict, biggest discount, lowest price or name,
+and compares the same product across stores where it is cheaper elsewhere. It
+runs from static files with no network request, on a desktop and on a phone.
 
 ## Run it
 
