@@ -2,9 +2,20 @@
 // and order it the way they asked. Pure functions, no DOM.
 import { VERDICT_RANK } from './data.js';
 
+// The discount that is real: for a deal whose "was" is flagged as padded,
+// measure against the honest reference price (honestUsual) when we have one;
+// with no honest reference the discount is 0, not the padded headline.
 export function discountOf(deal) {
-  if (!deal.usual || deal.usual <= 0) return 0;
-  return Math.round((1 - deal.sale / deal.usual) * 100);
+  const ref = deal.padded ? (deal.honestUsual ?? null) : deal.usual;
+  if (!ref || ref <= 0) return 0;
+  return Math.max(0, Math.round((1 - deal.sale / ref) * 100));
+}
+
+// The saving that is real, for the KPI strip: a padded "was" contributes
+// only what the honest reference price supports (0 when there is none).
+export function savingOf(deal) {
+  const ref = deal.padded ? (deal.honestUsual ?? deal.sale) : deal.usual;
+  return Math.max(0, ref - deal.sale);
 }
 
 // Honest score, 0-100, shown on every card and explained in the footer:

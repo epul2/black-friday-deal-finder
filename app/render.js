@@ -1,6 +1,6 @@
 // render.js — one job: turn deals into HTML. No filtering, no routing.
 import { VERDICT_LABEL } from './data.js';
-import { discountOf as discount, honestScore, scoreBreakdown } from './filters.js';
+import { discountOf as discount, honestScore, scoreBreakdown, savingOf } from './filters.js';
 
 export function money(n) {
   return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -16,8 +16,11 @@ export function scoreBadge(deal) {
 
 export function kpisHTML(deals) {
   const newlow = deals.filter((d) => d.verdict === 'newlow').length;
-  const avgOff = deals.length ? Math.round(deals.reduce((s, d) => s + discount(d), 0) / deals.length) : 0;
-  const totalSaved = deals.reduce((s, d) => s + Math.max(0, d.usual - d.sale), 0);
+  // Average saving counts only deals whose usual price we trust; a padded
+  // "was" would inflate it with a discount that never existed.
+  const honest = deals.filter((d) => !d.padded);
+  const avgOff = honest.length ? Math.round(honest.reduce((s, d) => s + discount(d), 0) / honest.length) : 0;
+  const totalSaved = deals.reduce((s, d) => s + savingOf(d), 0);
   const padded = deals.filter((d) => d.padded).length;
   const stores = [...new Set(deals.map((d) => d.store))].length;
   return `<div class="kpi"><b>${deals.length}</b><span>deals checked today</span></div>
