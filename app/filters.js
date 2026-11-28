@@ -7,6 +7,25 @@ export function discountOf(deal) {
   return Math.round((1 - deal.sale / deal.usual) * 100);
 }
 
+// Honest score, 0-100, shown on every card and explained in the footer:
+// discount depth (up to 65) + verdict bonus + 5 when no store we compared
+// sells it cheaper. A shallow routine discount scores low on purpose.
+const VERDICT_BONUS = { newlow: 25, strong: 15, routine: 0 };
+
+export function scoreBreakdown(deal) {
+  const depth = Math.min(discountOf(deal) * 1.2, 65);
+  const verdict = VERDICT_BONUS[deal.verdict] || 0;
+  const compared = deal.also || [];
+  const cheapest = compared.length > 0 && compared.every((c) => deal.sale <= c.price) ? 5 : 0;
+  // A flagged padded "was" costs 10: the headline discount is not real.
+  const padded = deal.padded ? -10 : 0;
+  return { depth: Math.round(depth), verdict, cheapest, padded, total: Math.max(0, Math.min(100, Math.round(depth + verdict + cheapest + padded))) };
+}
+
+export function honestScore(deal) {
+  return scoreBreakdown(deal).total;
+}
+
 export function filterDeals(deals, { q, category, store, minDiscount }) {
   const needle = (q || '').trim().toLowerCase();
   return deals.filter((d) => {
@@ -24,6 +43,7 @@ export function filterDeals(deals, { q, category, store, minDiscount }) {
 export function sortDeals(deals, sortKey) {
   const list = [...deals];
   if (sortKey === 'discount') list.sort((a, b) => discountOf(b) - discountOf(a));
+  else if (sortKey === 'score') list.sort((a, b) => honestScore(b) - honestScore(a));
   else if (sortKey === 'price') list.sort((a, b) => a.sale - b.sale);
   else if (sortKey === 'name') list.sort((a, b) => a.product.localeCompare(b.product));
   else list.sort((a, b) => VERDICT_RANK[b.verdict] - VERDICT_RANK[a.verdict] || discountOf(b) - discountOf(a));

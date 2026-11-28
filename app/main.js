@@ -1,11 +1,12 @@
 // main.js — one job: wire the page together. Hash routes (#/ list, #/deal/<id>
 // detail), the toolbar controls, the stats bar and the top verdict picks.
 import { DEALS, CATEGORIES, VERDICT_RANK } from './data.js';
-import { filterDeals, sortDeals, storeNames, discountOf } from './filters.js';
-import { cardHTML, detailHTML } from './render.js';
+import { filterDeals, sortDeals, storeNames, discountOf, honestScore } from './filters.js';
+import { cardHTML, detailHTML, kpisHTML } from './render.js';
 
 const app = document.getElementById('app');
 const stats = document.getElementById('stats');
+const kpis = document.getElementById('kpis');
 const picks = document.getElementById('top-picks');
 const searchInput = document.getElementById('search');
 const categoryBox = document.getElementById('categories');
@@ -13,11 +14,15 @@ const storeSelect = document.getElementById('store');
 const discountSelect = document.getElementById('discount');
 const sortSelect = document.getElementById('sort');
 
-const state = { q: '', category: 'all', store: '', minDiscount: 0, sort: 'verdict' };
+const state = { q: '', category: 'all', store: '', minDiscount: 0, sort: 'score' };
 
 function renderStats() {
   const stores = storeNames(DEALS).length;
   stats.innerHTML = `<b>${DEALS.length} deals</b>${stores} stores &middot; checked 28 Nov 2026`;
+}
+
+function renderKpis() {
+  kpis.innerHTML = kpisHTML(DEALS);
 }
 
 function renderCategories() {
@@ -41,13 +46,12 @@ function renderPicks() {
   // The top picks follow the shopper's current filter, so the strip never
   // disagrees with the list beneath it.
   const pool = filterDeals(DEALS, state);
-  const best = pool
-    .filter((d) => d.verdict === 'newlow')
-    .sort((a, b) => discountOf(b) - discountOf(a))
+  const best = [...pool]
+    .sort((a, b) => honestScore(b) - honestScore(a))
     .slice(0, 3);
   if (!best.length) { picks.innerHTML = ''; picks.style.display = 'none'; return; }
   picks.style.display = '';
-  picks.innerHTML = `<h2>Lowest prices we found</h2><div class="picks-row">${best.map(cardHTML).join('')}</div>`;
+  picks.innerHTML = `<h2>Top honest deals</h2><div class="picks-row">${best.map(cardHTML).join('')}</div>`;
 }
 
 function renderList() {
@@ -70,11 +74,13 @@ function route() {
   const detailMatch = hash.match(/^#\/deal\/(.+)$/);
   const categoryMatch = hash.match(/^#\/category\/(.+)$/);
   if (detailMatch) {
-    // A deal page is about one deal: the picks strip stays out of the way.
+    // A deal page is about one deal: the picks and KPI strips stay out of the way.
     picks.style.display = 'none';
+    kpis.style.display = 'none';
     renderDetail(detailMatch[1]);
   }
   else {
+    kpis.style.display = '';
     if (categoryMatch) {
       const cat = decodeURIComponent(categoryMatch[1]);
       if (CATEGORIES.some(([value]) => value === cat)) {
@@ -94,6 +100,7 @@ sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; ren
 window.addEventListener('hashchange', route);
 
 renderStats();
+renderKpis();
 renderCategories();
 renderStores();
 renderPicks();

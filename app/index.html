@@ -19,6 +19,8 @@
   <div class="stats" id="stats"></div>
 </header>
 
+<section class="kpis" id="kpis" aria-label="Deal summary"></section>
+
 <section class="toolbar" aria-label="Find deals">
   <input id="search" type="search" placeholder="Search a product, brand or store…" aria-label="Search deals">
   <div class="chips" id="categories" role="group" aria-label="Category"></div>
@@ -31,6 +33,7 @@
       <option value="50">50% off or more</option>
     </select>
     <select id="sort" aria-label="Sort deals">
+      <option value="score">Honest score</option>
       <option value="verdict">Best verdict first</option>
       <option value="discount">Biggest discount</option>
       <option value="price">Lowest price</option>
@@ -45,6 +48,7 @@
 
 <footer>
   <p><strong>How we check:</strong> every price on this page was read at the store (or in a deals source naming the store) on 28 November 2026. Each deal names where its price was read and when. The verdict says whether it is really a deal: <b>NEW LOW</b> is the lowest price we could find for it this year, <b>STRONG</b> is a deep cut below its recent typical price, <b>ROUTINE</b> is a discount you see often.</p>
+  <p><strong>Honest score (0–100):</strong> discount depth (up to 65) + verdict bonus (NEW LOW 25, STRONG 15, ROUTINE 0) + 5 when no store we compared sells it cheaper, −10 when the usual price is flagged as padded. A shallow routine discount scores low on purpose. A <b>Padded was</b> flag means the usual price looks inflated — the product sold at or below the sale price before — and we say so instead of counting the fake discount.</p>
   <p>Prices change fast on Black Friday — always check the store before you buy. Deal links go straight to the store; DealHound earns nothing from them.</p>
 </footer>
 </body>
