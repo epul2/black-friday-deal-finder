@@ -1,6 +1,6 @@
 [![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
-[![make.fun · black-friday-deal-finder-01 rank](https://make.fun/rank/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01&repo=black-friday-deal-finder-01/epul2/black-friday-deal-finder)
-[![make.fun · black-friday-deal-finder-01 reward](https://make.fun/reward/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01&repo=black-friday-deal-finder-01/epul2/black-friday-deal-finder)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/epul2/black-friday-deal-finder/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/epul2/black-friday-deal-finder/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
 # DealHound — Real Black Friday & Cyber Monday Deals, Checked Today
 
